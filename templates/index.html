@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gauss Jordan Elimination</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="left-panel">
+
+        <!-- TOP CARD -->
+
+        <div class="card top-card">
+
+            <h1>Gauss–Jordan Elimination</h1>
+
+            <p class="description">
+
+                Gauss–Jordan Elimination is a method used
+                to solve systems of linear equations by
+                simplifying the augmented matrix through
+                row operations until the values of the
+                variables are obtained directly.
+
+            </p>
+
+            <h2 class="example-title">
+
+                Example:
+
+            </h2>
+
+            <div class="equation-system">
+
+                <div>4x₁ − 2x₂ − 3x₃ + 6x₄ = 12</div>
+
+                <div>−6x₁ + 7x₂ + 6.5x₃ − 6x₄ = −6.5</div>
+
+                <div>x₁ + 7.5x₂ + 6.25x₃ + 5.5x₄ = 16</div>
+
+                <div>−12x₁ + 22x₂ + 15.5x₃ − x₄ = 17</div>
+
+            </div>
+
+        </div>
+
+        <!-- STEP BY STEP -->
+
+        <div class="card solution-card">
+
+            <div class="solution-header">
+
+                Step By Step Solutions
+
+            </div>
+
+            <div class="solution-scroll">
+
+                {% if result is not none %}
+
+                    {% for step in steps %}
+
+                    <div class="step-card">
+
+                        <h3>
+
+                            Step {{ loop.index }}
+
+                        </h3>
+
+                        <p>
+
+                            {{ solution_text[loop.index0] }}
+
+                        </p>
+
+                        <table class="matrix-table">
+
+                            {% for row in step %}
+
+                            <tr>
+
+                                {% for value in row %}
+
+                                <td>
+
+                                    {{ "%.2f"|format(value) }}
+
+                                </td>
+
+                                {% endfor %}
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </table>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+
+            Submitted By:
+            <strong>Stinnely O. Dagooc</strong>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="right-panel">
+
+        <div class="calculator-card">
+
+            <div class="calculator-title">
+
+                Calculator
+
+            </div>
+
+            <form method="POST"
+                  class="calculator-form">
+
+                <div class="input-grid">
+
+                    {% for i in range(4) %}
+
+                        {% for j in range(5) %}
+
+                        <input type="number"
+                               step="any"
+                               name="cell{{i}}{{j}}"
+                               required>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit">
+
+                    Solve Matrix
+
+                </button>
+
+            </form>
+
+            <div class="result-box">
+
+                <div class="result-title">
+
+                    Final Answer
+
+                </div>
+
+                {% if result is not none %}
+
+                <p>x₁ = {{ "%.2f"|format(result[0]) }}</p>
+
+                <p>x₂ = {{ "%.2f"|format(result[1]) }}</p>
+
+                <p>x₃ = {{ "%.2f"|format(result[2]) }}</p>
+
+                <p>x₄ = {{ "%.2f"|format(result[3]) }}</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
